@@ -1,0 +1,38 @@
+{
+    "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
+    "editor.formatOnSave": true,
+    "python.analysis.typeCheckingMode": "basic",
+    "python.analysis.extraPaths": [
+        "src",
+        "app"
+    ],
+    "python.testing.pytestEnabled": true,
+    "python.testing.pytestArgs": [
+        "tests"
+    ],
+    // Use the project Ruff via UV instead of the bundled binary
+    "ruff.importStrategy": "fromEnvironment",
+    "ruff.path": "uv",
+    "ruff.lint.args": [
+        "run",
+        "ruff"
+    ],
+    "ruff.format.args": [
+        "run",
+        "ruff"
+    ],
+    // Prefer Ruff fixes on save (via code actions) e rodar via UV
+    "[python]": {
+        "editor.codeActionsOnSave": {
+            "source.fixAll": "explicit"
+        }
+    },
+    "git.enableCommitSigning": true,
+    "files.exclude": {
+        "**/__pycache__": true,
+        "**/*.pyc": true,
+        ".venv": true,
+        "dist": true,
+        "build": true
+    }
+}
