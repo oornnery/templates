@@ -1,70 +1,46 @@
 {
-    "version": "2.0.0",
-    "tasks": [
-        {
-            "label": "uv: lint",
-            "type": "shell",
-            "command": "uv",
-            "args": [
-                "run",
-                "ruff",
-                "check",
-                ".",
-                "--fix"
-            ],
-            "problemMatcher": [
-                "$eslint-compact"
-            ],
-            "group": "build"
-        },
-        {
-            "label": "uv: format",
-            "type": "shell",
-            "command": "uv",
-            "args": [
-                "run",
-                "ruff",
-                "format",
-                "."
-            ],
-            "group": "build"
-        },
-        {
-            "label": "uv: type-check",
-            "type": "shell",
-            "command": "uv",
-            "args": [
-                "run",
-                "ty",
-                "check",
-                "."
-            ],
-            "group": "build"
-        },
-        {
-            "label": "uv: tests",
-            "type": "shell",
-            "command": "uv",
-            "args": [
-                "run",
-                "pytest",
-                "--maxfail=1",
-                "--disable-warnings",
-                "-q"
-            ],
-            "group": "test"
-        },
-        {
-            "label": "quality: all",
-            "type": "shell",
-            "command": "uv",
-            "args": [
-                "run",
-                "sh",
-                "-c",
-                "ruff format . && ruff check . --fix && ty check . && pytest --maxfail=1 --disable-warnings -q"
-            ],
-            "group": "build"
-        }
-    ]
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "uv: lint",
+      "type": "shell",
+      "command": "uv",
+      "args": ["run", "ruff", "check", ".", "--fix"],
+      "problemMatcher": ["$eslint-compact"],
+      "group": "build"
+    },
+    {
+      "label": "uv: format",
+      "type": "shell",
+      "command": "uv",
+      "args": ["run", "ruff", "format", "."],
+      "group": "build"
+    },
+    {
+      "label": "uv: type-check",
+      "type": "shell",
+      "command": "uv",
+      "args": ["run", "ty", "check", "."],
+      "group": "build"
+    },
+    {
+      "label": "uv: tests",
+      "type": "shell",
+      "command": "uv",
+      "args": ["run", "pytest", "--maxfail=1", "--disable-warnings", "-q"],
+      "group": "test"
+    },
+    {
+      "label": "quality: all",
+      "type": "shell",
+      "command": "uv",
+      "args": [
+        "run",
+        "sh",
+        "-c",
+        "ruff format . && ruff check . --fix && ty check . && pytest --maxfail=1 --disable-warnings -q"
+      ],
+      "group": "build"
+    }
+  ]
 }

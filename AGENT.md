@@ -72,6 +72,7 @@ tree -a -I '.venv|.git'
   If `uv sync` fails, restore previous lockfile.
 - **Emit logs:**  
   Every automation/apply step should log to `automation.log`:
+
   ```json
   {
     "action": "lint",
@@ -79,6 +80,7 @@ tree -a -I '.venv|.git'
     "affectedFiles": ["src/main.py"]
   }
   ```
+
 - **CI/CD mapping:**  
   Check the `.github/workflows/ci.yml` and `.github/workflows/release.yml`.
 - **Confirm before destructive change:**  
@@ -321,6 +323,7 @@ volumes:
 
 - Template: `.env.example`  
   (never commit actual secret `.env`)
+
 ```env
 UV_ENV=development
 PORT=8000
@@ -423,9 +426,10 @@ jobs:
 uv add --dev mkdocs mkdocs-material mkdocstrings[python] mkdocs-autorefs mkdocs-literate-nav mkdocs-section-index mkdocs-gen-files
 uv add --dev pymdown-extensions  # for better markdown
 ```
+
 ### Structure
 
-```
+```bash
 docs/
   index.md
   getting-started.md

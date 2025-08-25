@@ -1,7 +1,6 @@
 import sys
 from pathlib import Path
 
-
 # Garante que a raiz do projeto esteja no PYTHONPATH durante os testes
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
