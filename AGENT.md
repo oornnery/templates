@@ -57,6 +57,7 @@ tree -a -I '.venv|.git'
 8. **Push** changes to your branch/repository.
 9. **Commit message**: Should reflect the main change/task (see Conventional Commits if using them).
 10. **CI/CD will verify** using GitHub Actions on push/PR.
+11. **Keep update files** `README.md`, `TODO.md`, `CHANGELOG.md`, `INSTRUCTIONS.md` and `/docs` current.
 
 ***
 
@@ -539,6 +540,7 @@ jobs:
 
 ***
 
-**Keep `README.md`, `TODO.md`, and `/docs` current.  
+**Keep `README.md`, `TODO.md`, `CHANGELOG.md`, `INSTRUCTIONS.md` and `/docs` current.
+Never add a package by editing the `pyproject.toml` file, e.g., `fastapi>=0.116.1`. Always use `uv add <package>`.
 Update templates, configs, and CI as new tools or conventions emerge.  
 Automation and clarity are paramount!**

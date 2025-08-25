@@ -20,6 +20,7 @@ dev = [
     "pytest-cov>=6.2.1",
     "ruff>=0.12.10",
     "ty>=0.0.1a19",
+    "taskipy>=1.12.2",
     # Docs
     "mkdocs>=1.6.1",
     "mkdocs-material>=9.5.34",
@@ -48,3 +49,15 @@ ignore = ["E203"]
 minversion = "6.0"
 addopts = "--strict-markers --tb=short"
 testpaths = ["testes"]
+
+# Task runner (taskipy)
+[tool.taskipy.tasks]
+format = "ruff format ."
+lint = "ruff check . --fix"
+type = "ty check ."
+test = "pytest --maxfail=1 --disable-warnings -q"
+quality = "task format && task lint && task type && task test"
+cov = "pytest --cov=. --cov-report=xml -q"
+app = "python app/main.py"
+docs-serve = "mkdocs serve -a 0.0.0.0:8001"
+docs-build = "mkdocs build --strict --clean --site-dir site"
