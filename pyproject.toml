@@ -20,4 +20,31 @@ dev = [
     "pytest-cov>=6.2.1",
     "ruff>=0.12.10",
     "ty>=0.0.1a19",
+    # Docs
+    "mkdocs>=1.6.1",
+    "mkdocs-material>=9.5.34",
+    "mkdocstrings[python]>=0.26.1",
+    "mkdocs-autorefs>=1.2.0",
+    "mkdocs-literate-nav>=0.6.1",
+    "mkdocs-section-index>=0.3.9",
+    "mkdocs-gen-files>=0.5.0",
+    "pymdown-extensions>=10.11.2",
 ]
+
+# Ruff configuration
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E203"]
+
+# Type checker (ty)
+## ty: usando configuração padrão (sem seção)
+
+# Pytest configuration
+[tool.pytest.ini_options]
+minversion = "6.0"
+addopts = "--strict-markers --tb=short"
+testpaths = ["testes"]

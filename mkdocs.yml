@@ -1,0 +1,15 @@
+site_name: Template Python Docs
+theme:
+  name: material
+nav:
+  - Home: index.md
+  - Getting started: getting-started.md
+plugins:
+  - search
+markdown_extensions:
+  - admonition
+  - toc:
+      permalink: true
+watch:
+  - app
+  - testes
